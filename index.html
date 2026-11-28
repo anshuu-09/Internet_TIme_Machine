@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Travel through the history of the web with Internet Time Machine.">
+  <title>Internet Time Machine — Explore the past</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-icon"><span></span><span></span><span></span></span>
+      <span>TIME<span class="brand-muted">MACHINE</span></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span> ARCHIVE EXPLORER <span class="top-divider">/</span> EST. 1996</div>
+    <a class="archive-link" href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">POWERED BY WAYBACK <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE WEB, THROUGH TIME</div>
+      <h1>The internet<br>has a <span class="gradient-text">memory.</span></h1>
+      <p class="hero-copy">Travel back to the websites that shaped the internet.<br class="desktop-break"> Pick a destination. Choose a moment. Press rewind.</p>
+
+      <form id="search-form" class="search-panel">
+        <div class="search-icon">⌕</div>
+        <label class="sr-only" for="url-input">Website URL</label>
+        <input id="url-input" type="text" placeholder="Enter a website URL — e.g. apple.com" autocomplete="url" spellcheck="false" required>
+        <button id="search-button" type="submit"><span>Explore history</span><span class="button-arrow">↗</span></button>
+      </form>
+      <div class="search-hint"><span class="hint-dot"></span> TRY A WEBSITE <button class="example" data-url="apple.com">apple.com</button><span class="hint-separator">/</span><button class="example" data-url="google.com">google.com</button><span class="hint-separator">/</span><button class="example" data-url="microsoft.com">microsoft.com</button></div>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> ARCHIVE RESULTS</div>
+          <h2 id="result-title">A journey through time</h2>
+          <p id="result-subtitle" class="result-subtitle"></p>
+        </div>
+        <div id="snapshot-count" class="result-count"></div>
+      </div>
+
+      <div class="timeline-panel">
+        <div class="timeline-topline"><span>SELECT A YEAR</span><span class="mono">CHRONOLOGICAL VIEW</span></div>
+        <div id="year-list" class="year-list"></div>
+        <div class="timeline-rule"><span></span></div>
+        <div class="snapshot-heading">
+          <div><span class="eyebrow-small">AVAILABLE MOMENTS</span><h3 id="selected-year-title">Snapshots</h3></div>
+          <span id="snapshot-month-count" class="mono muted"></span>
+        </div>
+        <div id="snapshot-list" class="snapshot-list"></div>
+      </div>
+      <div class="results-foot"><span class="foot-mark">i</span> Archived pages are hosted by the Internet Archive. Some images, scripts or interactive features may not load exactly as they originally did.</div>
+    </section>
+
+    <section id="welcome-state" class="welcome-state">
+      <div class="orbit-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="orbit-core"><span>1996</span><small>→ NOW</small></div>
+        <span class="orbit-point point-a"></span><span class="orbit-point point-b"></span><span class="orbit-point point-c"></span>
+      </div>
+      <div class="welcome-title">Every website has a story.</div>
+      <p>Somewhere in the archive, an older version is waiting.</p>
+    </section>
+
+    <section id="loading-state" class="loading-state hidden">
+      <div class="loader"></div>
+      <p>Searching the archives<span class="loading-dots">...</span></p>
+      <span class="mono">CONNECTING TO THE WAYBACK MACHINE</span>
+    </section>
+
+    <section id="error-state" class="error-state hidden" role="alert">
+      <div class="error-symbol">!</div>
+      <h3>We hit a time glitch.</h3>
+      <p id="error-message">Something went wrong while searching the archive.</p>
+      <button id="retry-button" class="text-button">Try again ↗</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AN EXPERIMENT IN DIGITAL HISTORY</span>
+    <span>MADE FOR THE CURIOUS <b>✳</b></span>
+    <span class="footer-right">NOT AFFILIATED WITH THE INTERNET ARCHIVE</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
